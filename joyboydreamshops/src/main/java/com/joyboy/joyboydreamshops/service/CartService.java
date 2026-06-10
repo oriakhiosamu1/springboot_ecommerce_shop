@@ -54,7 +54,8 @@ public class CartService implements ICartService {
 
     @Override
     public Cart getCartByUserId(Long userId) {
-        Cart cart = cartRepository.getCartByUserId(userId);
+        Cart cart = cartRepository.getCartByUserId(userId)
+                .orElseThrow(() -> new RuntimeException("Cart not found"));
         // if (cart == null) {
         //     cart = new Cart();
         //     // cart.setUserId(userId);
